@@ -284,8 +284,8 @@ exists`).
 a refused value is reported with the reason, e.g. the helpers a
 `default_*_helper` setting accepts. A setting's value is returned only when
 its group's registered schema declares it and does not mark it as a secret
-(a password field in the admin UI, `ui:widget: password`, such as
-`global_settings.license_key`). Any other setting, including those a removed
+(a password field in the admin UI, `ui:widget: password`, such as a
+credential or API key). Any other setting, including those a removed
 extension left behind, is returned with `secret: true` and `hasValue` instead
 of its value.
 

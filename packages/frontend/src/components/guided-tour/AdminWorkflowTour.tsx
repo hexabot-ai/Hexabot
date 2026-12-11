@@ -33,7 +33,6 @@ import {
   type TooltipRenderProps,
 } from "react-joyride";
 
-import { isLicenseQuotaReached } from "@/components/license/license-quotas";
 import { useCreate } from "@/hooks/crud/useCreate";
 import { useAppRouter } from "@/hooks/useAppRouter";
 import { useAuth } from "@/hooks/useAuth";
@@ -283,17 +282,12 @@ export const AdminWorkflowTour = () => {
   );
   const canReadWorkflow = hasPermission(EntityType.WORKFLOW, Action.READ);
   const canCreateWorkflow = hasPermission(EntityType.WORKFLOW, Action.CREATE);
-  const workflowQuotaReached = isLicenseQuotaReached(
-    user?.license,
-    "workflows",
-  );
   const isEligible = isAdminWorkflowTourEligible({
     canCreateWorkflow,
     canReadWorkflow,
     isAuthenticated,
     isCompleted,
     userId,
-    workflowQuotaReached,
   });
   const canContinueTour = isAdminWorkflowTourContinuationAllowed({
     canCreateWorkflow,

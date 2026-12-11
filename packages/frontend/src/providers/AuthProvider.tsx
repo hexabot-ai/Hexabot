@@ -107,10 +107,8 @@ export const AuthProvider = ({ children }: AuthProviderProps): ReactElement => {
       },
     },
   );
-  const userWithLicense = useMemo(
-    () => ({ ...user, license: me?.license }) as typeof me,
-    [me, user],
-  );
+  // Logged-out visitors get an empty object (not `undefined`) so the login page renders.
+  const currentUser = useMemo(() => ({ ...user }) as typeof me, [user]);
 
   useEffect(() => {
     if (user?.language) {
@@ -135,14 +133,14 @@ export const AuthProvider = ({ children }: AuthProviderProps): ReactElement => {
     }
   });
 
-  if (isLoading || !userWithLicense) {
+  if (isLoading || !currentUser) {
     return <Progress />;
   }
 
   return (
     <AuthContext.Provider
       value={{
-        user: userWithLicense,
+        user: currentUser,
         isAuthenticated,
         error,
         refetchUser,

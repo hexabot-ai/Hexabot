@@ -10,10 +10,6 @@ import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import { Lock, UserRoundArrowLeft, UserRoundMinus } from "lucide-react";
 
-import LicenseGate, {
-  hasLicensePlanAccess,
-  PaidPlan,
-} from "@/components/license/LicenseGate";
 import { useFind } from "@/hooks/crud/useFind";
 import { useUpdate } from "@/hooks/crud/useUpdate";
 import { useAuth } from "@/hooks/useAuth";
@@ -25,8 +21,6 @@ import { EntityType } from "@/services/types";
 import { useChat } from "../hooks/ChatContext";
 
 import { ChatHandoverDialog } from "./ChatHandoverDialog";
-
-const USER_MANAGEMENT_REQUIRED_PLAN: PaidPlan = "pro";
 
 export const ChatActions = () => {
   const { t } = useTranslate();
@@ -41,10 +35,6 @@ export const ChatActions = () => {
       },
     });
   const { mutate: updateThread } = useUpdate(EntityType.THREAD);
-  const canAccessUserManagement = hasLicensePlanAccess(
-    user?.license,
-    USER_MANAGEMENT_REQUIRED_PLAN,
-  );
   const {
     data: users,
     isError: hasUsersError,
@@ -56,14 +46,12 @@ export const ChatActions = () => {
     {
       hasCount: false,
     },
-    {
-      enabled: canAccessUserManagement,
-    },
+    {},
   );
   const handleOpenHandoverDialog = async () => {
     const subscriber = activeChat;
 
-    if (!canAccessUserManagement || !subscriber || users.length === 0) return;
+    if (!subscriber || users.length === 0) return;
 
     const assignedTo = await dialogs.open(ChatHandoverDialog, {
       assignedTo: subscriber.assignedTo,
@@ -84,7 +72,7 @@ export const ChatActions = () => {
   const handleUnassignConversation = () => {
     const subscriber = activeChat;
 
-    if (!canAccessUserManagement || !subscriber?.assignedTo) return;
+    if (!subscriber?.assignedTo) return;
 
     updateSubscriber({
       id: subscriber.id,
@@ -174,31 +162,12 @@ export const ChatActions = () => {
       flexWrap="wrap"
       marginLeft="auto"
     >
-      {canAccessUserManagement ? (
-        <>
-          <Tooltip title={assignButtonTooltip}>
-            <span>{assignButton}</span>
-          </Tooltip>
-          <Tooltip title={unassignButtonTooltip}>
-            <span>{unassignButton}</span>
-          </Tooltip>
-        </>
-      ) : (
-        <>
-          <LicenseGate
-            requiredPlan={USER_MANAGEMENT_REQUIRED_PLAN}
-            reasonText={t("message.assign_conversation_locked")}
-          >
-            {assignButton}
-          </LicenseGate>
-          <LicenseGate
-            requiredPlan={USER_MANAGEMENT_REQUIRED_PLAN}
-            reasonText={t("message.assign_conversation_locked")}
-          >
-            {unassignButton}
-          </LicenseGate>
-        </>
-      )}
+      <Tooltip title={assignButtonTooltip}>
+        <span>{assignButton}</span>
+      </Tooltip>
+      <Tooltip title={unassignButtonTooltip}>
+        <span>{unassignButton}</span>
+      </Tooltip>
       <Tooltip title={t("button.close_thread")}>
         <span>
           <IconButton

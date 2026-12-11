@@ -15,12 +15,6 @@ export const CONTACT_SETTINGS_GROUP = 'contact' as const;
 
 export const globalSettingsSchema = z
   .strictObject({
-    license_key: z.string().default('').meta({
-      title: 'License key',
-      description:
-        'Provide the license key associated with your subscription. Learn more about available plans at https://hexabot.ai/pricing#pricing.',
-      'ui:widget': 'password',
-    }),
     default_storage_helper: z
       .string()
       .default('local-storage')

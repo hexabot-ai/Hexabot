@@ -5,7 +5,7 @@
  */
 
 import { Action } from "@hexabot-ai/types";
-import { Button, Paper, Stack, Switch, Typography } from "@mui/material";
+import { Switch } from "@mui/material";
 import { GridColDef } from "@mui/x-data-grid";
 import { UserPlus, Users as UsersIcon } from "lucide-react";
 
@@ -17,74 +17,20 @@ import {
 } from "@/app-components/tables/columns/getColumns";
 import { useTimestampColumns } from "@/app-components/tables/columns/useTimestampColumns";
 import { GenericDataGrid } from "@/app-components/tables/GenericDataGrid";
-import LicenseGate, {
-  hasLicensePlanAccess,
-  LockedFeatureLabel,
-  PaidPlan,
-} from "@/components/license/LicenseGate";
-import { useLicenseQuota } from "@/components/license/useLicenseQuota";
 import { useFind } from "@/hooks/crud/useFind";
 import { useUpdate } from "@/hooks/crud/useUpdate";
-import { useAppRouter } from "@/hooks/useAppRouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useConfig } from "@/hooks/useConfig";
 import { useDialogs } from "@/hooks/useDialogs";
 import { useHasPermission } from "@/hooks/useHasPermission";
 import { useToast } from "@/hooks/useToast";
 import { useTranslate } from "@/hooks/useTranslate";
-import { PageHeader } from "@/layout/content/PageHeader";
 import { EntityType } from "@/services/types";
 import { User } from "@/types/user.types";
 
 import { CreateUserFormDialog } from "./CreateUserFormDialog";
 import { EditUserFormDialog } from "./EditUserFormDialog";
 
-const REQUIRED_PLAN: PaidPlan = "pro";
-const UsersLockedView = () => {
-  const { t } = useTranslate();
-  const router = useAppRouter();
-
-  return (
-    <Stack gap={3}>
-      <PageHeader
-        icon={UsersIcon}
-        title={t("title.users")}
-        description={t("message.page_description.user")}
-      />
-      <Paper variant="spaced">
-        <Stack spacing={2.5} sx={{ maxWidth: 760 }}>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            {t("message.user_management_locked_title")}
-          </Typography>
-          <Typography variant="body1" color="text.secondary">
-            {t("message.user_management_locked_description")}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t("message.user_management_locked_hint")}
-          </Typography>
-          <Stack
-            direction="row"
-            spacing={1.25}
-            sx={{ flexWrap: "wrap", alignItems: "center" }}
-          >
-            <LicenseGate requiredPlan={REQUIRED_PLAN}>
-              <Button variant="outlined">
-                {t("button.manage_users")}
-                <LockedFeatureLabel requiredPlan={REQUIRED_PLAN} />
-              </Button>
-            </LicenseGate>
-            <Button
-              variant="outlined"
-              onClick={() => router.push("/settings/groups/global_settings")}
-            >
-              {t("button.enter_license_key")}
-            </Button>
-          </Stack>
-        </Stack>
-      </Paper>
-    </Stack>
-  );
-};
 const UsersDataGrid = () => {
   const { ssoEnabled } = useConfig();
   const { t } = useTranslate();
@@ -92,34 +38,11 @@ const UsersDataGrid = () => {
   const dialogs = useDialogs();
   const { user } = useAuth();
   const timestampColumns = useTimestampColumns<User>();
-  const {
-    isReached: usersQuotaReached,
-    upgradeTargetPlan: usersUpgradeTargetPlan,
-    usage,
-  } = useLicenseQuota("users");
-  const usersQuotaUsage = t("label.users_quota_usage", { 0: usage });
   const openCreateUserDialog = () => {
     dialogs.open(CreateUserFormDialog, {
       defaultValues: null,
     });
   };
-  const addUserButton =
-    usersQuotaReached && usersUpgradeTargetPlan ? (
-      <LicenseGate
-        requiredPlan={usersUpgradeTargetPlan}
-        reasonText={t("message.users_quota_reached")}
-        disableChildWhenBlocked={false}
-      >
-        <Button
-          variant="contained"
-          size="small"
-          startIcon={<UserPlus />}
-          onClick={openCreateUserDialog}
-        >
-          {t("button.add")}
-        </Button>
-      </LicenseGate>
-    ) : undefined;
   const { mutate: updateUser } = useUpdate(EntityType.USER, {
     onError: (error) => {
       toast.error(error);
@@ -231,19 +154,9 @@ const UsersDataGrid = () => {
       buttons={[
         {
           permissionAction: Action.CREATE,
-          ...(addUserButton
-            ? {
-                children: addUserButton,
-              }
-            : {
-                children: t("button.add"),
-                startIcon: <UserPlus />,
-                disabled: usersQuotaReached,
-                title: usersQuotaReached
-                  ? t("message.users_quota_reached")
-                  : undefined,
-                onClick: openCreateUserDialog,
-              }),
+          children: t("button.add"),
+          startIcon: <UserPlus />,
+          onClick: openCreateUserDialog,
         },
       ]}
       columns={columns}
@@ -253,14 +166,8 @@ const UsersDataGrid = () => {
         syncUrl: true,
       }}
       headerI18nTitle="title.users"
-      headerTitleChip={usersQuotaUsage}
     />
   );
 };
 
-export const Users = () => {
-  const { user } = useAuth();
-  const isAllowed = hasLicensePlanAccess(user?.license, REQUIRED_PLAN);
-
-  return isAllowed ? <UsersDataGrid /> : <UsersLockedView />;
-};
+export const Users = () => <UsersDataGrid />;

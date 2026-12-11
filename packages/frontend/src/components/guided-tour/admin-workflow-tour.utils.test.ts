@@ -103,7 +103,6 @@ describe("admin-workflow-tour.utils", () => {
       isAuthenticated: true,
       isCompleted: false,
       userId: "user-1",
-      workflowQuotaReached: false,
     };
 
     expect(isAdminWorkflowTourEligible(eligible)).toBe(true);
@@ -121,9 +120,6 @@ describe("admin-workflow-tour.utils", () => {
     ).toBe(false);
     expect(
       isAdminWorkflowTourEligible({ ...eligible, userId: undefined }),
-    ).toBe(false);
-    expect(
-      isAdminWorkflowTourEligible({ ...eligible, workflowQuotaReached: true }),
     ).toBe(false);
   });
 

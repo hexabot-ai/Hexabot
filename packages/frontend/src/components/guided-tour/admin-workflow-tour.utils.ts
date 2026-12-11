@@ -41,13 +41,9 @@ type AdminWorkflowTourEligibility = {
   isAuthenticated: boolean;
   isCompleted: boolean;
   userId?: string;
-  workflowQuotaReached: boolean;
 };
 
-type AdminWorkflowTourContinuation = Omit<
-  AdminWorkflowTourEligibility,
-  "workflowQuotaReached"
-> & {
+type AdminWorkflowTourContinuation = AdminWorkflowTourEligibility & {
   hasStarted: boolean;
   isStopped: boolean;
 };
@@ -268,14 +264,12 @@ export const isAdminWorkflowTourEligible = ({
   isAuthenticated,
   isCompleted,
   userId,
-  workflowQuotaReached,
 }: AdminWorkflowTourEligibility) =>
   Boolean(
     isAuthenticated &&
       userId &&
       canReadWorkflow &&
       canCreateWorkflow &&
-      !workflowQuotaReached &&
       !isCompleted,
   );
 
