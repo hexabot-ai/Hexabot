@@ -4,15 +4,7 @@
  * Full terms: see LICENSE.md.
  */
 
-import {
-  Box,
-  Button,
-  Divider,
-  IconButton,
-  Tooltip,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Box, Button, Divider, useMediaQuery, useTheme } from "@mui/material";
 import { Plus, Upload } from "lucide-react";
 import {
   useCallback,
@@ -24,8 +16,6 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 
-import LicenseGate from "@/components/license/LicenseGate";
-import { useLicenseQuota } from "@/components/license/useLicenseQuota";
 import { WORKFLOW_TYPES } from "@/constants/workflow.constants";
 import { useFind } from "@/hooks/crud/useFind";
 import { useCronFormatter } from "@/hooks/useCronFormatter";
@@ -157,23 +147,9 @@ export const FlowsDrawer = ({
     },
     { enabled: isSearching },
   );
-  const {
-    isReached: workflowQuotaReached,
-    upgradeTargetPlan: workflowUpgradeTargetPlan,
-    usage: workflowQuotaUsage,
-  } = useLicenseQuota("workflows");
-  const shouldShowWorkflowUpgradeGate = Boolean(
-    onNew && workflowQuotaReached && workflowUpgradeTargetPlan,
-  );
-  const newWorkflowDisabledReason = workflowQuotaReached
-    ? t("message.workflows_quota_reached")
-    : undefined;
   const newWorkflowLabel = t("visual_editor.flows_drawer.new_workflow");
   const importWorkflowLabel = t("visual_editor.flows_drawer.import_workflow");
-  const newWorkflowTooltip = workflowQuotaReached
-    ? t("message.workflows_quota_reached")
-    : t("label.workflows_quota_usage", { 0: workflowQuotaUsage });
-  const canCreateWorkflow = Boolean(onNew) && !workflowQuotaReached;
+  const canCreateWorkflow = Boolean(onNew);
   const workflowsList = isSearching ? searchedWorkflows : workflows;
   const yamlToggleLabel = showYaml
     ? t("visual_editor.yaml_editor.hide")
@@ -426,41 +402,16 @@ export const FlowsDrawer = ({
                 >
                   {importWorkflowLabel}
                 </Button>
-                {shouldShowWorkflowUpgradeGate && workflowUpgradeTargetPlan ? (
-                  <LicenseGate
-                    requiredPlan={workflowUpgradeTargetPlan}
-                    reasonText={t("message.workflows_quota_reached")}
-                    disableChildWhenBlocked={false}
-                  >
-                    <Button
-                      variant="contained"
-                      size="medium"
-                      startIcon={<Plus size={18} />}
-                      onClick={onNew}
-                      sx={flowActionButtonSx}
-                    >
-                      {newWorkflowLabel}
-                    </Button>
-                  </LicenseGate>
-                ) : (
-                  <Tooltip
-                    title={newWorkflowTooltip}
-                    disableHoverListener={!newWorkflowTooltip}
-                  >
-                    <span>
-                      <Button
-                        variant="contained"
-                        size="medium"
-                        startIcon={<Plus size={18} />}
-                        onClick={onNew}
-                        disabled={!canCreateWorkflow}
-                        sx={flowActionButtonSx}
-                      >
-                        {newWorkflowLabel}
-                      </Button>
-                    </span>
-                  </Tooltip>
-                )}
+                <Button
+                  variant="contained"
+                  size="medium"
+                  startIcon={<Plus size={18} />}
+                  onClick={onNew}
+                  disabled={!canCreateWorkflow}
+                  sx={flowActionButtonSx}
+                >
+                  {newWorkflowLabel}
+                </Button>
               </Box>
             </>
           )}
@@ -471,23 +422,6 @@ export const FlowsDrawer = ({
           importWorkflowLabel={importWorkflowLabel}
           importWorkflowDisabled={isImportingWorkflow}
           newWorkflowLabel={newWorkflowLabel}
-          newWorkflowDisabled={
-            workflowQuotaReached && !workflowUpgradeTargetPlan
-          }
-          newWorkflowDisabledReason={newWorkflowDisabledReason}
-          newWorkflowAction={
-            shouldShowWorkflowUpgradeGate && workflowUpgradeTargetPlan ? (
-              <LicenseGate
-                requiredPlan={workflowUpgradeTargetPlan}
-                reasonText={t("message.workflows_quota_reached")}
-                disableChildWhenBlocked={false}
-              >
-                <IconButton size="small" onClick={onNew}>
-                  <Plus size={16} />
-                </IconButton>
-              </LicenseGate>
-            ) : undefined
-          }
           yamlLabel={yamlToggleLabel}
           onOpen={() => setOpen(true)}
           onImport={handleOpenImportPicker}

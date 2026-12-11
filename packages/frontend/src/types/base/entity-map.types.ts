@@ -63,7 +63,6 @@ import type { EntityType } from "@/services/types";
 import type { IChannel } from "../channel.types";
 import type { IHelper } from "../helper.types";
 import type { IMenuNode, IMenuNodeFull } from "../menu-tree.types";
-import type { ILicense } from "../user.types";
 
 type EntityPayload<
   TEntity,
@@ -365,7 +364,6 @@ export interface IEntityMapTypes {
       never,
       {
         password?: string;
-        license?: ILicense;
       }
     >,
     never,

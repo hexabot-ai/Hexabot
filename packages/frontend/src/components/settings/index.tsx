@@ -29,14 +29,11 @@ import { useFind } from "@/hooks/crud/useFind";
 import { useUpdate } from "@/hooks/crud/useUpdate";
 import { useApiClientQuery } from "@/hooks/useApiClient";
 import { useAppRouter } from "@/hooks/useAppRouter";
-import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 import { useTranslate } from "@/hooks/useTranslate";
 import { PageHeader } from "@/layout/content/PageHeader";
 import { EntityType, RouterType } from "@/services/types";
 import type { EntityAttributes } from "@/types/base.types";
-
-import LicenseActivatedModal from "../license/LicenseActivatedModal";
 
 import { resolveSettingsGroupTitle } from "./settings.utils";
 
@@ -96,12 +93,10 @@ type SettingValue = SettingAttributes["value"];
 
 export const Settings = () => {
   const { t } = useTranslate();
-  const { refetchUser } = useAuth();
   const router = useAppRouter();
   const rawGroup = router.query.group;
   const routeGroup = Array.isArray(rawGroup) ? rawGroup.at(-1) : rawGroup;
   const { toast } = useToast();
-  const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false);
   const [formDataByGroup, setFormDataByGroup] = useState<
     Record<string, Record<string, unknown>>
   >({});
@@ -115,31 +110,7 @@ export const Settings = () => {
     useApiClientQuery("getSettingSchemas");
   const { mutate: updateSetting } = useUpdate(EntityType.SETTING, {
     onError: (error) => toast.error(error),
-    onSuccess: async (data) => {
-      if (data.group === "global_settings" && data.label === "license_key") {
-        const hasLicenseValue =
-          typeof data.value === "string"
-            ? data.value.trim().length > 0
-            : Boolean(data.value);
-        const refreshedUser = await refetchUser();
-        const licenseStatus = refreshedUser?.license?.status;
-
-        if (hasLicenseValue && licenseStatus === "active") {
-          setIsLicenseModalOpen(true);
-
-          return;
-        }
-
-        if (hasLicenseValue && licenseStatus !== "active") {
-          toast.error(
-            refreshedUser?.license?.lastError ||
-              t("message.internal_server_error"),
-          );
-
-          return;
-        }
-      }
-
+    onSuccess: () => {
       toast.success(t("message.success_save"));
     },
   });
@@ -214,10 +185,6 @@ export const Settings = () => {
         icon={SettingsIcon}
         title={t("title.settings")}
         description={t("message.page_description.setting")}
-      />
-      <LicenseActivatedModal
-        open={isLicenseModalOpen}
-        onClose={() => setIsLicenseModalOpen(false)}
       />
       <Grid size={12}>
         <Paper variant="spaced">

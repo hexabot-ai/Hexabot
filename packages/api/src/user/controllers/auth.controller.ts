@@ -21,7 +21,6 @@ import { Session as ExpressSession } from 'express-session';
 
 import { AuditAuthLogin, AuditAuthLogout } from '@/audit';
 import { config } from '@/config';
-import { LicenseService } from '@/license/services/license.service';
 import { LoggerService } from '@/logger/logger.service';
 import { Roles } from '@/utils/decorators/roles.decorator';
 
@@ -30,9 +29,6 @@ import { LocalAuthGuard } from '../guards/local-auth.guard';
 export class BaseAuthController {
   @Inject(EventEmitter2)
   private readonly eventEmitter: EventEmitter2;
-
-  @Inject(LicenseService)
-  protected readonly license: LicenseService;
 
   constructor(protected readonly logger: LoggerService) {}
 
@@ -44,11 +40,8 @@ export class BaseAuthController {
    * @returns The user object from the request.
    */
   @Get('me')
-  async me(@Req() req: Request) {
-    return {
-      ...req.user,
-      license: await this.license.getSnapshot(),
-    };
+  me(@Req() req: Request) {
+    return req.user;
   }
 
   /**
@@ -96,10 +89,7 @@ export class LocalAuthController extends BaseAuthController {
   @Roles('public')
   @Post('local')
   @AuditAuthLogin()
-  async login(@Req() req: Request) {
-    return {
-      ...req.user,
-      license: await this.license.getSnapshot(),
-    };
+  login(@Req() req: Request) {
+    return req.user;
   }
 }
