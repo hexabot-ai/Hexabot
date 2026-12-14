@@ -14,7 +14,7 @@ const schemas = {
     schema: {
       type: 'object',
       properties: {
-        license_key: { type: 'string', 'ui:widget': 'password' },
+        api_key: { type: 'string', 'ui:widget': 'password' },
         default_rag_helper: { type: 'string', default: 'fulltext-search' },
       },
     },
@@ -27,11 +27,11 @@ const schemas = {
     },
   },
 };
-const licenseKey = {
-  id: 'license-key-id',
+const apiKey = {
+  id: 'api-key-id',
   group: 'global_settings',
-  label: 'license_key',
-  value: 'secret-license',
+  label: 'api_key',
+  value: 'secret-api-key',
 };
 const ragHelper = {
   id: 'rag-helper-id',
@@ -48,7 +48,7 @@ const buildTools = (settingService: Record<string, unknown>) =>
 describe('HexabotSettingMcpTools', () => {
   it('lists the settings of a group without the values of secret settings', async () => {
     const settingService = {
-      find: jest.fn().mockResolvedValue([ragHelper, licenseKey]),
+      find: jest.fn().mockResolvedValue([ragHelper, apiKey]),
     };
     const tools = buildTools(settingService);
     const result = await tools.searchSettings({ group: 'global_settings' });
@@ -57,16 +57,16 @@ describe('HexabotSettingMcpTools', () => {
       items: [
         ragHelper,
         {
-          id: 'license-key-id',
+          id: 'api-key-id',
           group: 'global_settings',
-          label: 'license_key',
+          label: 'api_key',
           secret: true,
           hasValue: true,
         },
       ],
       total: 2,
     });
-    expect(JSON.stringify(result)).not.toContain('secret-license');
+    expect(JSON.stringify(result)).not.toContain('secret-api-key');
     expect(settingService.find).toHaveBeenCalledWith({
       where: { group: 'global_settings' },
       order: { group: 'ASC', label: 'ASC' },
@@ -154,14 +154,14 @@ describe('HexabotSettingMcpTools', () => {
 
   it('sets a secret setting without returning its value', async () => {
     const settingService = {
-      findOne: jest.fn().mockResolvedValue({ ...licenseKey, value: '' }),
-      updateOne: jest.fn().mockResolvedValue(licenseKey),
+      findOne: jest.fn().mockResolvedValue({ ...apiKey, value: '' }),
+      updateOne: jest.fn().mockResolvedValue(apiKey),
     };
     const tools = buildTools(settingService);
     const result = await tools.updateSetting({
       group: 'global_settings',
-      label: 'license_key',
-      value: 'secret-license',
+      label: 'api_key',
+      value: 'secret-api-key',
     });
 
     expect(result).toEqual(

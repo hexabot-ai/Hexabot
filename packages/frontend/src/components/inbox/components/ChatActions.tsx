@@ -46,7 +46,6 @@ export const ChatActions = () => {
     {
       hasCount: false,
     },
-    {},
   );
   const handleOpenHandoverDialog = async () => {
     const subscriber = activeChat;

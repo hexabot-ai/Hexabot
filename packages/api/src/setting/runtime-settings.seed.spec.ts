@@ -51,7 +51,7 @@ describe('runtime-settings.seed', () => {
       },
       global_settings: {
         schema: z.strictObject({
-          license_key: z.string().default(''),
+          default_storage_helper: z.string().default('local-storage'),
         }),
         scope: 'global',
       },
@@ -65,7 +65,8 @@ describe('runtime-settings.seed', () => {
     );
     const globalSeed = seeds.find(
       (seed) =>
-        seed.group === 'global_settings' && seed.label === 'license_key',
+        seed.group === 'global_settings' &&
+        seed.label === 'default_storage_helper',
     );
 
     expect(ollamaSeed).toEqual({
@@ -81,8 +82,8 @@ describe('runtime-settings.seed', () => {
     });
     expect(globalSeed).toEqual({
       group: 'global_settings',
-      label: 'license_key',
-      value: '',
+      label: 'default_storage_helper',
+      value: 'local-storage',
     });
   });
 });

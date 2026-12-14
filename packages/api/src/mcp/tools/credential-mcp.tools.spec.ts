@@ -104,11 +104,11 @@ describe('getReadableKeys', () => {
     expect(
       getReadableKeys({
         properties: {
-          license_key: { type: 'string', 'ui:widget': 'password' },
-          default_rag_helper: { type: 'string' },
+          default_rag_helper: { type: 'string', 'ui:widget': 'password' },
+          api_key: { type: 'string' },
         },
       }),
-    ).toEqual(new Set(['default_rag_helper']));
+    ).toEqual(new Set(['api_key']));
   });
 
   it('lists nothing without a schema or declared properties', () => {

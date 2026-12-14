@@ -23,7 +23,7 @@ describe('SettingSeeder', () => {
     );
     const existing = {
       group: 'global_settings',
-      label: 'license_key',
+      label: 'default_storage_helper',
       value: 'preserve-me',
     };
     const additive = {

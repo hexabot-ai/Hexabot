@@ -80,12 +80,6 @@ Copyright (c) 2025 Hexastack.
 
 This project is licensed under the **MIT License**. See [LICENSE.md](../LICENSE.md) for full terms.
 
-**Competing uses (non-compete).** Use that competes with Hexastack’s business—for example, offering Hexabot (or a substantially similar service) as a hosted or commercial product—is not permitted until the conversion to Apache-2.0 for the applicable version.
-
-**Redistribution.** If you distribute copies, modifications, or derivatives, you must include this license and not remove copyright or proprietary notices.
-
-**Patents.** A limited patent license is granted for permitted uses and terminates on patent aggression.
-
 **Trademarks.** “Hexabot” and “Hexastack” are trademarks. Except to identify Hexastack as the origin of the software, no trademark rights are granted.
 
 **Disclaimer.** The software is provided “AS IS,” without warranties or conditions of any kind, and Hexastack will not be liable for any damages arising from its use.
