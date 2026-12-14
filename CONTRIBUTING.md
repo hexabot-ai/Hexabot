@@ -144,15 +144,14 @@ This section is a contributor summary, not legal advice. Always consult license 
 
 ### License map in this monorepo (v3/main)
 
-Root workspace and all current workspace packages (`api`, `frontend`, `widget`, `graph`, `agentic`, `types`, `cli`) declare `FCL-1.0-ALv2`.
+Root workspace and all current workspace packages (`api`, `frontend`, `widget`, `graph`, `agentic`, `types`, `cli`) declare `MIT`.
 
-### FCL-1.0-ALv2 (summary)
+### MIT License (summary)
 
-For components under `FCL-1.0-ALv2`:
-- Future license: Apache-2.0 becomes available per version on the second anniversary of that version's availability.
-- License-key protections must not be removed, disabled, or circumvented.
-- Competing use is restricted until the Apache-2.0 change date for that version.
-- Redistribution must keep applicable notices and license terms.
+For components under `MIT`:
+- Permissive open-source license; use, copy, modify, merge, publish, distribute, sublicense, and/or sell freely.
+- The copyright and permission notice must be included in all copies or substantial portions.
+- Software is provided "as is", without warranty of any kind.
 
 ### Source of truth
 

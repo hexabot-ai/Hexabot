@@ -125,7 +125,7 @@ Unit tests:
 
 ```ts
 /*
- * Hexabot — Fair Core License (FCL-1.0-ALv2)
+ * Hexabot — MIT License
  * Copyright (c) 20XX Hexastack.
  * Full terms: see LICENSE.md.
  */

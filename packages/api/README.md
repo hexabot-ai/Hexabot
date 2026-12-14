@@ -129,11 +129,7 @@ Feel free to join us on [Discord](https://discord.gg/rNb9t2MFkG)
 
 Copyright (c) 2025 Hexastack.
 
-This project is licensed under the **Fair Core License, Version 1.0**, with **Apache License 2.0** as the future license (abbrev. **FCL-1.0-ALv2**).
-
-**Change date.** For each version of the software, the Fair Core License converts to Apache-2.0 on the **second anniversary** of the date that version is made available.
-
-**Commercial features & license keys.** Certain features of Hexabot are protected by license-key checks. You **must not** remove, modify, disable, or circumvent those checks, nor enable access to protected functionality without a valid license key.
+This project is licensed under the **MIT License**. See [LICENSE.md](../LICENSE.md) for full terms.
 
 **Competing uses (non-compete).** Use that competes with Hexastack’s business—for example, offering Hexabot (or a substantially similar service) as a hosted or commercial product—is not permitted until the conversion to Apache-2.0 for the applicable version.
 

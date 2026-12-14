@@ -122,4 +122,4 @@ If you want to contribute to the Hexabot monorepo (architecture, package map, PN
 
 Copyright (c) 2025 Hexastack.
 
-Licensed under **FCL-1.0-ALv2**. See [LICENSE.md](./LICENSE.md) for full terms.
+Licensed under the **MIT License**. See [LICENSE.md](./LICENSE.md) for full terms.
