@@ -22,7 +22,7 @@ const compat = new FlatCompat({
 const createConfig = ({ headerYear = "2025" } = {}) => {
   const headerLines = [
     "",
-    " * Hexabot — Fair Core License (FCL-1.0-ALv2)",
+    " * Hexabot — MIT License",
     {
       pattern: "^ \\* Copyright \\(c\\) 20\\d{2} Hexastack\\.$",
       template: ` * Copyright (c) ${headerYear} Hexastack.`,
