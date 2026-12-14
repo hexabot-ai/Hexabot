@@ -4,7 +4,7 @@
   "version": "3.0.0-alpha.3",
   "description": "Internal graph components and utilities for Hexabot visual workflows.",
   "author": "Hexastack",
-  "license": "FCL-1.0-ALv2",
+  "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
