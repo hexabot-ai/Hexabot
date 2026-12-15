@@ -4,5 +4,5 @@
   "description": "The default Hexabot Helper Extension for Hexabot to enable local storage for attachment files",
   "dependencies": {},
   "author": "Hexastack",
-  "license": "FCL-1.0-ALv2"
+  "license": "MIT"
 }

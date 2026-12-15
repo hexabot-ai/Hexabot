@@ -1,12 +1,11 @@
 /*
- * Hexabot — Fair Core License (FCL-1.0-ALv2)
+ * Hexabot — MIT License
  * Copyright (c) 2025 Hexastack.
  * Full terms: see LICENSE.md.
  */
 
 import { Box, IconButton, Tooltip } from "@mui/material";
 import { Plus, Search, Upload } from "lucide-react";
-import type { ReactElement } from "react";
 
 import { YamlToggleButton } from "./YamlToggleButton";
 
@@ -15,9 +14,6 @@ type FlowsDrawerCollapsedActionsProps = {
   importWorkflowLabel: string;
   importWorkflowDisabled?: boolean;
   newWorkflowLabel: string;
-  newWorkflowDisabled?: boolean;
-  newWorkflowDisabledReason?: string;
-  newWorkflowAction?: ReactElement;
   yamlLabel: string;
   onOpen: () => void;
   onImport: () => void;
@@ -32,9 +28,6 @@ export const FlowsDrawerCollapsedActions = ({
   importWorkflowLabel,
   importWorkflowDisabled = false,
   newWorkflowLabel,
-  newWorkflowDisabled = false,
-  newWorkflowDisabledReason,
-  newWorkflowAction,
   yamlLabel,
   onOpen,
   onImport,
@@ -73,25 +66,14 @@ export const FlowsDrawerCollapsedActions = ({
         </IconButton>
       </span>
     </Tooltip>
-    {newWorkflowAction ?? (
-      <Tooltip
-        title={
-          newWorkflowDisabled
-            ? (newWorkflowDisabledReason ?? "")
-            : newWorkflowLabel
-        }
-        disableHoverListener={!newWorkflowDisabled && !newWorkflowLabel}
-      >
+    {onNew ? (
+      <Tooltip title={newWorkflowLabel}>
         <span>
-          <IconButton
-            size="small"
-            onClick={onNew}
-            disabled={!onNew || newWorkflowDisabled}
-          >
+          <IconButton size="small" onClick={onNew} disabled={!onNew}>
             <Plus size={16} />
           </IconButton>
         </span>
       </Tooltip>
-    )}
+    ) : null}
   </Box>
 );

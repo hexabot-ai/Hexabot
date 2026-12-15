@@ -3,5 +3,5 @@
   "version": "2.0.0",
   "description": "The Web Channel Extension for Hexabot Chatbot / Agent Builder for website integration",
   "author": "Hexastack",
-  "license": "FCL-1.0-ALv2"
+  "license": "MIT"
 }

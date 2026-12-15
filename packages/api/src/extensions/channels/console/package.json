@@ -3,5 +3,5 @@
   "version": "2.0.0",
   "description": "The Admin Chat Console Channel Extension for Hexabot Chatbot / Agent Builder.",
   "author": "Hexastack",
-  "license": "FCL-1.0-ALv2"
+  "license": "MIT"
 }

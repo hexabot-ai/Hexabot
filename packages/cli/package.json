@@ -22,7 +22,7 @@
   },
   "keywords": [],
   "author": "Hexastack",
-  "license": "FCL-1.0-ALv2",
+  "license": "MIT",
   "lint-staged": {
     "*.{ts}": "eslint --fix --config eslint.config-staged.cjs"
   },
