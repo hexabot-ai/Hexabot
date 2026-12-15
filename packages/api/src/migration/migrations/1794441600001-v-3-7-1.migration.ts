@@ -15,9 +15,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * `POST/PATCH global_settings.license_key` ("not registered"), so it is
  * deleted here.
  *
- * Uses double-quoted identifiers so the `group` column (a Postgres reserved
- * word) is quoted correctly; `?` parameterized values work on both SQLite
- * and Postgres.
+ * The query builder renders placeholders natively for each driver.
  *
  * Note: migrations do not run on MongoDB deployments, so this cleanup does
  * not apply there.
@@ -28,10 +26,15 @@ export default class Migration1794441600001_V3_7_1
   name = 'Migration1794441600001_V3_7_1';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(
-      `DELETE FROM "settings" WHERE "group" = ? AND "label" = ?`,
-      ['global_settings', 'license_key'],
-    );
+    await queryRunner.manager
+      .createQueryBuilder()
+      .delete()
+      .from('settings')
+      .where('"group" = :group AND "label" = :label', {
+        group: 'global_settings',
+        label: 'license_key',
+      })
+      .execute();
   }
 
   public async down(): Promise<void> {
