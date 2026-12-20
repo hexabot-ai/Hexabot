@@ -224,6 +224,9 @@
         }
       ]
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(\\.pnpm/[^/]+/node_modules/)?css-what/)"
+    ],
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
