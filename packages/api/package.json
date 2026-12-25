@@ -83,7 +83,7 @@
     "@socket.io/redis-adapter": "^8.3.0",
     "ai": "^6.0.17",
     "async-mutex": "^0.5.0",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "bcryptjs": "^3.0.2",
     "better-sqlite3": "^12.9.0",
     "body-parser": "^2.4.0",
@@ -111,7 +111,7 @@
     "nestjs-dynamic-providers": "^0.3.7",
     "nestjs-i18n": "^10.5.1",
     "nodemailer": "^10.3.1",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.1",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pg": "^8.13.1",
@@ -224,6 +224,9 @@
         }
       ]
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(\\.pnpm/[^/]+/node_modules/)?(css-what|entities|parse5)/)"
+    ],
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
