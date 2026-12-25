@@ -33,27 +33,27 @@ overrides:
   "baseline-browser-mapping": "^2.11.0"
   "brace-expansion": ">=5.0.12"
   "browserslist": "^4.28.7"
-  "dompurify": "3.4.17"
-  "engine.io": "6.6.11"
+  "dompurify": "3.5.1"
+  "engine.io": "6.6.13"
   "fast-uri": "^3.1.9"
-  "glob": "14.0.3"
-  "@hono/node-server": ">=2.1.3"
-  "hono": ">=4.13.11"
+  "glob": "14.0.9"
+  "@hono/node-server": "^2.1.6"
+  "hono": "^4.13.26"
   "immutable": ">=5.1.8"
   "ip-address": "10.7.5"
   "js-yaml": "4.3.2"
   "jsonata": "^2.2.0"
   "lodash": "4.18.1"
   "lodash-es": "4.18.1"
-  "minimatch": "11.0.10"
+  "minimatch": "11.0.19"
   "nanoid": "3.3.18"
   "nestjs-auditlog>@opentelemetry/auto-instrumentations-node": "0.81.2"
   "nestjs-auditlog>@opentelemetry/sdk-node": "0.223.0"
   "@opentelemetry/propagator-jaeger": ">=2.9.0"
   "openai>zod": "^3.23.8"
   "picomatch": "4.0.4"
-  "postcss-selector-parser": "^7.1.3"
-  "protobufjs": "7.6.5"
+  "postcss-selector-parser": "^7.1.8"
+  "protobufjs": "7.6.6"
   # Keep a single React copy across the workspace (hoisted linker + externalized
   # react in the widget build both break if a transitive dep pulls its own copy).
   "react": "19.2.7"
@@ -63,7 +63,7 @@ overrides:
   "shell-quote": ">=1.11.0"
   "svgo@>=4.0.0 <4.1.0": ">=4.1.0"
   "uuid": "11.1.1"
-  "ws": "8.23.0"
+  "ws": "8.23.4"
   "multer": "2.5.0"
   "undici": "7.30.1"
   "postcss": "8.5.23"
@@ -76,32 +76,13 @@ overrides:
   "piscina": "^4.9.4"
   "source-map-js": "^1.2.2"
   "handlebars": "^4.7.10"
-  '@hono/node-server@>=2.0.0 <2.1.6': ^2.1.6
-  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
-  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
-  cross-spawn@>=7.0.4 <7.1.0: ^7.1.0
-  css-what@>=2.0.0 <8.1.0: ^8.1.0
-  css-what@>=3.0.0 <8.1.0: ^8.1.0
-  dompurify@<3.4.18: ^3.4.18
-  dompurify@<3.5.0: ^3.5.0
-  engine.io@<6.6.12: ^6.6.12
-  engine.io@<6.6.13: ^6.6.13
-  glob@<=14.0.5: ^14.0.6
-  glob@>=13.0.5 <=14.0.5: ^14.0.6
-  i18next@<26.3.4: ^26.3.4
-  minimatch@>=11.0.0 <=11.0.6: ^11.0.7
-  minimatch@>=11.0.3 <=11.0.7: ^11.0.8
-  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
-  mongodb@>=3.3.3 <7.8.0: ^7.8.0
-  mongodb@>=6.11.0 <6.22.0: ^6.22.0
-  mongodb@>=6.7.0 <7.9.0: ^7.9.0
-  protobufjs@<=7.6.5: ^7.6.6
-  react-router@>=8.0.0 <8.3.1: ^8.3.1
-  react-router@>=8.0.0 <8.4.0: ^8.4.0
-  react-router@>=8.0.0 <8.5.1: ^8.5.1
-  semver@>=6.0.0 <6.3.2: ^6.3.2
-  semver@>=7.0.0 <7.8.6: ^7.8.6
-  terser@>=5.0.0 <5.51.3: ^5.51.3
-  vite@>=8.3.0 <8.3.7: ^8.3.7
-  ws@>=8.0.0 <8.23.0: ^8.23.0
-
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  "css-what@>=2.0.0 <8.1.0": "^8.1.0"
+  "http-cache-semantics": "^4.3.0"
+  "parse5": "^8.1.1"
+  "i18next@<26.3.4": "^26.3.4"
+  "react-router@>=8.0.0 <8.5.1": "^8.5.1"
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
+  "vite@>=8.3.0 <8.3.7": "^8.3.7"

@@ -42,7 +42,7 @@
     "@rjsf/utils": "^6.2.5",
     "@tanstack/react-query": "^5.90.8",
     "@xyflow/react": "^12.10.0",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.13",
     "dompurify": "^3.4.17",
     "fast-json-stable-stringify": "^2.1.0",
