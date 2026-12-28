@@ -48,7 +48,7 @@
     "fast-json-stable-stringify": "^2.1.0",
     "i18next": "^26.3.3",
     "i18next-http-backend": "^4.0.7",
-    "jsonata": "^2.2.1",
+    "jsonata": "^2.3.3",
     "jsonschema": "^1.5.0",
     "lodash": "^4.18.1",
     "lucide-react": "^1.22.0",

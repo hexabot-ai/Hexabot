@@ -43,6 +43,7 @@ inputs:
 ## Expressions and scopes
 
 - Any string starting with `=` is evaluated as a JSONata expression. All other strings are treated as literals (quoted or plain).
+- Only strings written in the workflow are expressions. Each is evaluated once and its result is data: text in a result that starts with `=`, such as a visitor's message read with `=$input.text`, is passed on unchanged.
 - Available scopes inside expressions:
   - `$input`: the caller's payload, checked against `inputs.schema` and completed with its `default` values.
   - `$context`: runtime-provided metadata (including any long-term state you injected).

@@ -100,7 +100,7 @@
     "eventemitter2": "6.4.9",
     "express-session": "^1.18.2",
     "handlebars": "^4.7.10",
-    "jsonata": "^2.2.1",
+    "jsonata": "^2.3.3",
     "keyv": "^5.5.3",
     "mime": "^1.6.0",
     "mjml": "^5.1.0",

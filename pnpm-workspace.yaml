@@ -42,7 +42,7 @@ overrides:
   "immutable": ">=5.1.8"
   "ip-address": "10.7.5"
   "js-yaml": "4.3.2"
-  "jsonata": "^2.2.0"
+  "jsonata": "^2.3.3"
   "lodash": "4.18.1"
   "lodash-es": "4.18.1"
   "minimatch": "11.0.3"
