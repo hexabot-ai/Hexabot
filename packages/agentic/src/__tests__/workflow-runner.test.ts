@@ -1674,6 +1674,67 @@ describe('WorkflowRunner', () => {
     expect(translate).toHaveBeenCalledWith('Bye bye');
   });
 
+  it('handles messages starting with "=" as text in inputs, replies and outputs', async () => {
+    const askAction = defineAction<
+      { question: string },
+      { reply: string },
+      TestContext,
+      Settings
+    >({
+      name: 'ask_action',
+      inputSchema: z.object({ question: z.string() }),
+      outputSchema: z.object({ reply: z.string() }),
+      execute: async ({ context }) =>
+        (await context.workflow.suspend({ reason: 'need_reply' })) as {
+          reply: string;
+        },
+    });
+    const sendExecute = jest.fn(async ({ input }) => ({ sent: input.text }));
+    const sendAction = defineAction<
+      { text: string },
+      { sent: string },
+      TestContext,
+      Settings
+    >({
+      name: 'send_action',
+      inputSchema: z.object({ text: z.string() }),
+      outputSchema: z.object({ sent: z.string() }),
+      execute: sendExecute,
+    });
+    const definition: WorkflowDefinition = {
+      defs: createTaskDefs({
+        ask: { action: 'ask_action', inputs: { question: '=$input.text' } },
+        send: { action: 'send_action', inputs: { text: '=$output.ask.reply' } },
+      }),
+      flow: [{ do: 'ask' }, { do: 'send' }],
+      outputs: { message: '=$input.text', reply: '=$output.send.sent' },
+    };
+    const runner = new WorkflowRunner(
+      compileWorkflow(definition, {
+        actions: { ask_action: askAction, send_action: sendAction },
+      }),
+    );
+    const message = '=$string($context)';
+    const reply = '=$context.secret';
+    const startResult = await runner.start({
+      inputData: { text: message },
+      context: new TestContext({ secret: 'hidden' }),
+    });
+
+    expect(startResult.status).toBe('suspended');
+    expect(runner.getStepLog()['0:ask'].input).toEqual({ question: message });
+
+    const resumeResult = await runner.resume({ resumeData: { reply } });
+
+    expect(resumeResult).toMatchObject({
+      status: 'finished',
+      output: { message, reply },
+    });
+    expect(sendExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ input: { text: reply } }),
+    );
+  });
+
   it('records step execution details with context snapshots', async () => {
     const countAction = defineAction<
       { amount: number },

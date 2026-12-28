@@ -22,7 +22,7 @@ overrides:
   immutable: '>=5.1.8'
   ip-address: 10.7.5
   js-yaml: 4.3.2
-  jsonata: ^2.2.0
+  jsonata: ^2.3.3
   lodash: 4.18.1
   lodash-es: 4.18.1
   minimatch: 11.0.3
@@ -88,8 +88,8 @@ importers:
   packages/agentic:
     dependencies:
       jsonata:
-        specifier: ^2.2.0
-        version: 2.2.1
+        specifier: ^2.3.3
+        version: 2.3.3
       yaml:
         specifier: ^2.8.3
         version: 2.8.3
@@ -290,8 +290,8 @@ importers:
         specifier: ^4.7.10
         version: 4.7.10
       jsonata:
-        specifier: ^2.2.0
-        version: 2.2.1
+        specifier: ^2.3.3
+        version: 2.3.3
       keyv:
         specifier: ^5.5.3
         version: 5.5.3
@@ -668,8 +668,8 @@ importers:
         specifier: ^4.0.7
         version: 4.0.7
       jsonata:
-        specifier: ^2.2.0
-        version: 2.2.1
+        specifier: ^2.3.3
+        version: 2.3.3
       jsonschema:
         specifier: ^1.5.0
         version: 1.5.0
@@ -7317,8 +7317,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  jsonata@2.2.1:
-    resolution: {integrity: sha512-xd1uwUrKeIcJbsWhaoS3qAX4Ea8m0Mw0G5nlnAQvPT7TbZ5qaPdzBVTQia9KfyuyQm+nenfyjvzUDTRYHsC2sw==}
+  jsonata@2.3.3:
+    resolution: {integrity: sha512-F7YHWbFEsv0ar9Azybz7H//PnFeLxlTSPaHymY+UkH1CrF/KxDDFMogQuuTPzdkrn9fku/NI9K0K6rk3gb0tVQ==}
     engines: {node: '>= 8'}
 
   jsonc-parser@3.3.1:
@@ -8027,6 +8027,7 @@ packages:
 
   node-abort-controller@3.1.1:
     resolution: {integrity: sha512-AGK2yQKIjRuqnc6VkX2Xj5d+QW8xZ87pa1UK6yA6ouUyuxfHuMP6umE5QK7UmTeOAymo+Zx1Fxiuw9rVx8taHQ==}
+    deprecated: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
 
   node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
@@ -17514,7 +17515,7 @@ snapshots:
 
   json5@2.2.3: {}
 
-  jsonata@2.2.1: {}
+  jsonata@2.3.3: {}
 
   jsonc-parser@3.3.1: {}
 

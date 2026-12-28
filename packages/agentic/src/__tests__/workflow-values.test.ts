@@ -118,6 +118,50 @@ describe('workflow values', () => {
     expect(translate).toHaveBeenCalledTimes(3);
   });
 
+  it.each([
+    ['a valid expression', '=$string(1 + 1)'],
+    ['an expression reading the scope', '=$context.secret'],
+    ['invalid JSONata', '=) hello'],
+  ])(
+    'keeps text of a result that reads as %s, without evaluating it',
+    async (_description, text) => {
+      const values = await evaluateMapping(
+        {
+          value: compileValue('=$input.text'),
+          object: compileValue('=$input'),
+          built: compileValue('=[$input.text, { "text": $input.text }]'),
+          nested: compileValue({ list: ['=$input.text', { all: '=$input' }] }),
+        },
+        { input: { text }, context: { secret: 'hidden' }, output: {} },
+      );
+
+      expect(values).toEqual({
+        value: text,
+        object: { text },
+        built: [text, { text }],
+        nested: { list: [text, { all: { text } }] },
+      });
+    },
+  );
+
+  it('copies the result of an expression into plain arrays and objects', async () => {
+    const output = { lookup: { tags: ['a'] } };
+    const values = await evaluateMapping(
+      {
+        lookup: compileValue('=$output.lookup'),
+        doubled: compileValue('=$map([1, 2], function($v) { $v * 2 })'),
+      },
+      { input: {}, context: {}, output },
+    );
+
+    expect(values).toEqual({ lookup: { tags: ['a'] }, doubled: [2, 4] });
+    // An action may change its inputs, which must not change the run's state.
+    (values.lookup as typeof output.lookup).tags.push('b');
+    expect(output).toEqual({ lookup: { tags: ['a'] } });
+    // JSONata adds keys of its own to the arrays it builds.
+    expect(Object.keys(values.doubled as number[])).toEqual(['0', '1']);
+  });
+
   it('handles missing mappings and deep merges settings', async () => {
     await expect(
       evaluateMapping(undefined, {

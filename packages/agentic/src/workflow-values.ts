@@ -30,6 +30,10 @@ export type CompileValueOptions = {
 export const isExpressionString = (value: unknown): value is string =>
   typeof value === 'string' && value.startsWith('=');
 
+/**
+ * Evaluate the expressions written inside a literal of the workflow definition.
+ * Never call it on what an expression returned: see {@link copyResult}.
+ */
 const resolveNestedExpressions = async (
   value: unknown,
   scope: EvaluationScope,
@@ -70,6 +74,34 @@ const resolveNestedExpressions = async (
   }
 
   return value;
+};
+/**
+ * Copy what an expression returned into plain arrays and objects, so that an
+ * action changing its inputs does not change the state of the run.
+ *
+ * A result is data, such as the text a visitor sent. A string in it that
+ * starts with `=` stays text: evaluating it would let whoever wrote that text
+ * run expressions on the server.
+ */
+const copyResult = (
+  value: unknown,
+  seen: WeakSet<object> = new WeakSet(),
+): unknown => {
+  const isArray = Array.isArray(value);
+
+  if ((!isArray && !isRecord(value)) || seen.has(value)) {
+    return value;
+  }
+  seen.add(value);
+
+  return isArray
+    ? value.map((entry) => copyResult(entry, seen))
+    : Object.fromEntries(
+        Object.entries(value).map(([key, entry]) => [
+          key,
+          copyResult(entry, seen),
+        ]),
+      );
 };
 const registerJsonataFunctions = (
   expression: Expression,
@@ -147,6 +179,9 @@ export const evaluateValue = async (
 /**
  * Evaluate all entries of a compiled mapping, returning a plain object.
  * Missing mappings resolve to an empty object.
+ *
+ * Expressions are read from the definition only, and evaluated once: what they
+ * return is never evaluated in turn.
  */
 export const evaluateMapping = async (
   mapping: CompiledMapping | undefined,
@@ -159,11 +194,13 @@ export const evaluateMapping = async (
   const entries = await Promise.all(
     Object.entries(mapping).map(async ([key, compiled]) => [
       key,
-      await resolveNestedExpressions(
-        await evaluateValue(compiled, scope),
-        scope,
-        compiled.jsonataFunctions,
-      ),
+      compiled.kind === 'literal'
+        ? await resolveNestedExpressions(
+            compiled.value,
+            scope,
+            compiled.jsonataFunctions,
+          )
+        : copyResult(await evaluateValue(compiled, scope)),
     ]),
   );
   const result: Record<string, unknown> = Object.fromEntries(entries);
